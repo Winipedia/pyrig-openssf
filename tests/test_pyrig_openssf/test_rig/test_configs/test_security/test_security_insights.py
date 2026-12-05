@@ -86,6 +86,12 @@ class TestSecurityInsightsConfigFile:
             ],
         ]
 
+    def test_dependencies(self) -> None:
+        """Test that the license is a prerequisite."""
+        assert tuple(SecurityInsightsConfigFile.I.dependencies()) == (
+            LicenseConfigFile,
+        )
+
     def test_header(self) -> None:
         """Test schema metadata and preservation of existing dates."""
         config = SecurityInsightsConfigFile.I

@@ -1,11 +1,13 @@
 """Configuration for OpenSSF Security Insights metadata."""
 
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from operator import itemgetter
 from pathlib import Path
 from typing import Any, override
 
 from pyrig.core.iterate import deep_sorted_dict
+from pyrig.rig.configs.base.config_file import ConfigFile
 from pyrig.rig.configs.base.yaml import YMLDictConfigFile, commented_map
 from pyrig.rig.configs.community.code_of_conduct import CodeOfConductConfigFile
 from pyrig.rig.configs.community.contributing import ContributingConfigFile
@@ -45,6 +47,11 @@ from pyrig_openssf.rig.tools.security.practices import SecurityPracticesChecker
 
 class SecurityInsightsConfigFile(YMLDictConfigFile):
     """Generate Security Insights metadata using overridable project defaults."""
+
+    @override
+    def dependencies(self) -> Iterable[type[ConfigFile[Any]]]:
+        """Return the base prerequisites plus the license configuration."""
+        return (*super().dependencies(), LicenseConfigFile)
 
     @override
     def parent_path(self) -> Path:
